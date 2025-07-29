@@ -14,10 +14,11 @@
 6. [Configuration](#configuration)
 7. [API Reference](#api-reference)
 
-   * [Initialization](#initialization)
-   * [create\_session](#create_session)
-   * [reverse\_payment](#reverse_payment)
-   * [get\_request\_information](#get_request_information)
+   - [Initialization](#initialization)
+   - [create_session](#create_session)
+   - [reverse_payment](#reverse_payment)
+   - [get_request_information](#get_request_information)
+
 8. [Contributing](#contributing)
 9. [License](#license)
 10. [Author](#author)
@@ -28,26 +29,26 @@
 
 A lightweight, Pythonic SDK for the Getnet Web Checkout API, featuring:
 
-* TLS 1.2 out of the box
-* HMAC‑SHA256 authentication
-* Session creation, status checks, reversals, and detailed info
+- TLS 1.2 out of the box
+- HMAC‑SHA256 authentication
+- Session creation, status checks, reversals, and detailed info
 
 ---
 
 ## Features
 
-* 🔒 **Secure**: TLSAdapter for strict TLS 1.2 connections
-* 🔑 **Authenticated**: Nonce + seed + secret → tranKey
-* 💳 **create\_session**: Start a payment session
-* ↩️ **reverse\_payment**: Cancel a transaction
-* 📋 **get\_request\_information**: Full transaction details
+- 🔒 **Secure**: TLSAdapter for strict TLS 1.2 connections
+- 🔑 **Authenticated**: Nonce + seed + secret → tranKey
+- 💳 **create_session**: Start a payment session
+- ↩️ **reverse_payment**: Cancel a transaction
+- 📋 **get_request_information**: Full transaction details
 
 ---
 
 ## Requirements
 
-* Python ≥ 3.6
-* [requests](https://pypi.org/project/requests/)
+- Python ≥ 3.6
+- [requests](https://pypi.org/project/requests/)
 
 ---
 
@@ -57,7 +58,7 @@ A lightweight, Pythonic SDK for the Getnet Web Checkout API, featuring:
 pip install getnet_sdk
 ```
 
-*or via source*
+_or via source_
 
 ```bash
 git clone https://github.com/ninjaroot-509/getnet_sdk.git
@@ -135,7 +136,7 @@ client = GetnetClient(
 
 ---
 
-### create\_session
+### create_session
 
 ```python
 create_session(
@@ -151,8 +152,8 @@ create_session(
 ) -> dict
 ```
 
-* Starts a new checkout session.
-* **Returns** (200 OK):
+- Starts a new checkout session.
+- **Returns** (200 OK):
 
 ```json
 {
@@ -169,37 +170,64 @@ create_session(
 
 ---
 
-### reverse\_payment
+### reverse_payment
 
 ```python
 reverse_payment(request_id: str) -> dict
 ```
 
-* Cancels (reverses) a prior payment session.
-* **Returns** (200 OK):
+- Cancels (reverses) a prior payment session.
+- **Returns** (200 OK):
 
 ```json
 {
-  "requestId": "1585",
   "status": {
-    "status": "REVERSED",
-    "reason": "05",
-    "message": "La reversión ha sido exitosa",
-    "date": "2022-02-05T14:51:59+00:00"
+    "status": "APPROVED",
+    "reason": "00",
+    "message": "Se ha reversado el pago correctamente",
+    "date": "2022-02-05T18:54:49-05:00"
+  },
+  "payment": {
+    "status": {
+      "status": "APPROVED",
+      "reason": "00",
+      "message": "Aprobada",
+      "date": "2022-02-05T18:54:49-05:00"
+    },
+    "internalReference": "1502099576",
+    "paymentMethod": "visa",
+    "paymentMethodName": "Visa",
+    "issuerName": "BANCO DE PRUEBAS",
+    "amount": {
+      "from": {
+        "currency": "CLP",
+        "total": -2000
+      },
+      "to": {
+        "currency": "CLP",
+        "total": -2000
+      },
+      "factor": 1
+    },
+    "authorization": "000000",
+    "reference": "123456",
+    "receipt": "1611446089",
+    "franchise": "CR_VS",
+    "refunded": false
   }
 }
 ```
 
 ---
 
-### get\_request\_information
+### get_request_information
 
 ```python
 get_request_information(request_id: str) -> dict
 ```
 
-* Retrieves full details for a session and its transactions.
-* **Returns** (200 OK):
+- Retrieves full details for a session and its transactions.
+- **Returns** (200 OK):
 
 ```json
 {
@@ -288,4 +316,4 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 ## Author
 
 Maintained by **ninjaroot-509**
-[https://github.com/ninjaroot-509/getnet\_sdk](https://github.com/ninjaroot-509/getnet_sdk)
+[https://github.com/ninjaroot-509/getnet_sdk](https://github.com/ninjaroot-509/getnet_sdk)
