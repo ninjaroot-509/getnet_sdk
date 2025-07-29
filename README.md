@@ -40,7 +40,6 @@ A lightweight, Pythonic SDK for the Getnet Web Checkout API, featuring:
 * 🔒 **Secure**: TLSAdapter for strict TLS 1.2 connections
 * 🔑 **Authenticated**: Nonce + seed + secret → tranKey
 * 💳 **create\_session**: Start a payment session
-* 🔍 **get\_status**: Quick status check
 * ↩️ **reverse\_payment**: Cancel a transaction
 * 📋 **get\_request\_information**: Full transaction details
 
