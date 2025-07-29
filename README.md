@@ -85,14 +85,14 @@ session = client.create_session(
     total=1500.00,
     currency="CLP",
     buyer={
-        "name": "Jean",
-        "surname": "Dupont",
-        "email": "jean@example.com",
+        "name": "Stanley Castin",
+        "surname": "Ninjaroot",
+        "email": "test@n1n24.dev",
         "document": "11111111-9",
         "documentType": "CLRUT",
-        "mobile": "+56912345678"
+        "mobile": "+509xxxxxxxx"
     },
-    ip_address="203.0.113.42",
+    ip_address="0.0.0.0",
     user_agent="MyApp/1.0"
 )
 print(session)
