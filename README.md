@@ -16,7 +16,6 @@
 
    * [Initialization](#initialization)
    * [create\_session](#create_session)
-   * [get\_status](#get_status)
    * [reverse\_payment](#reverse_payment)
    * [get\_request\_information](#get_request_information)
 8. [Contributing](#contributing)
@@ -98,15 +97,11 @@ session = client.create_session(
 )
 print(session)
 
-# 2. Check session status
-status = client.get_status(session_id=session["session"]["id"])
-print(status)
-
-# 3. Reverse a payment
+# 2. Reverse a payment
 reverse = client.reverse_payment(request_id=session["session"]["id"])
 print(reverse)
 
-# 4. Get full transaction info
+# 3. Get full transaction info
 info = client.get_request_information(request_id=session["session"]["id"])
 print(info)
 ```
