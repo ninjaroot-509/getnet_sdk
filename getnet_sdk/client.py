@@ -38,7 +38,7 @@ class GetnetClient:
     def _auth(self) -> dict:
         nonce_b = secrets.token_bytes(16)
         nonce = base64.b64encode(nonce_b).decode()
-        seed = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S-00:00")
+        seed = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S-00:00")
         raw = nonce_b + seed.encode() + self.secret.encode()
         tran_key = base64.b64encode(hashlib.sha256(raw).digest()).decode()
         return {"login": self.login, "tranKey": tran_key, "nonce": nonce, "seed": seed}
@@ -55,7 +55,7 @@ class GetnetClient:
         user_agent: str = None,
         **extra_fields,
     ) -> dict:
-        exp = datetime.datetime.utcnow() + datetime.timedelta(minutes=expiration_minutes)
+        exp = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=expiration_minutes)
         exp_str = exp.strftime("%Y-%m-%dT%H:%M:%S+00:00")
 
         payload = {

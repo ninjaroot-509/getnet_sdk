@@ -1,6 +1,6 @@
 [![PyPI version](https://img.shields.io/pypi/v/getnet_sdk.svg)](https://pypi.org/project/getnet_sdk/)
-\[![Python Version](https://img.shields.io/pypi/pyversions/getnet_sdk.svg)]
-\[![License](https://img.shields.io/github/license/ninjaroot-509/getnet_sdk.svg)]
+![Python Version](https://img.shields.io/pypi/pyversions/getnet_sdk.svg)
+![License](https://img.shields.io/github/license/ninjaroot-509/getnet_sdk.svg)
 
 ---
 
@@ -317,3 +317,7 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 
 Maintained by **ninjaroot-509**
 [https://github.com/ninjaroot-509/getnet_sdk](https://github.com/ninjaroot-509/getnet_sdk)
+
+## Offline checks
+
+Install with `python -m pip install .` and run `python -m unittest discover -s tests -v`. Tests inject a mock session and never submit payments.
