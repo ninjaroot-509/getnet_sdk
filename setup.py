@@ -5,7 +5,7 @@ setup(
     version="0.1.2",
     packages=find_packages(),
     install_requires=[
-        "requests",
+        "requests>=2.27.1,<3",
     ],
     author="ninjaroot-509",
     url="https://github.com/ninjaroot-509/getnet_sdk",
